@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "open-devtools",
+  "version": "0.1.0",
+  "main": "./src/index.ts",
+  "description": "MCP server providing LSP diagnostics, linting, and code formatting - Complete developer tooling for AI assistants",
+  "type": "module",
+  "license": "MIT",
+  "author": "Naman Kumar (https://github.com/thenamankumar)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/thenamankumar/open-devtools.git"
+  },
+  "bugs": {
+    "url": "https://github.com/thenamankumar/open-devtools/issues"
+  },
+  "homepage": "https://github.com/thenamankumar/open-devtools#readme",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "lsp",
+    "language-server",
+    "diagnostics",
+    "formatter",
+    "linter",
+    "eslint",
+    "biome",
+    "devtools",
+    "ai"
+  ],
+  "bin": {
+    "open-devtools": "./src/index.ts"
+  },
+  "scripts": {
+    "dev": "bun run src/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome lint src/",
+    "lint:fix": "biome lint --write src/",
+    "format": "biome format src/",
+    "format:fix": "biome format --write src/",
+    "check": "biome check src/",
+    "check:fix": "biome check --write src/",
+    "prepublishOnly": "bun run typecheck && bun run test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.15.1",
+    "vscode-jsonrpc": "^8.2.1",
+    "vscode-languageserver-types": "^3.17.5",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.2.4",
+    "@types/bun": "latest",
+    "@types/node": "^22.10.2",
+    "eslint": "^9.36.0",
+    "globals": "^16.4.0",
+    "prettier": "^3.6.2",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  }
+}

@@ -1,0 +1,17 @@
+src/__tests__/
+.git/
+.github/
+.vscode/
+.idea/
+*.log
+coverage/
+.nyc_output/
+.DS_Store
+*.swp
+*.swo
+*~
+.history/
+.env
+.env.local
+.env.*.local
+CONTRIBUTING.md
